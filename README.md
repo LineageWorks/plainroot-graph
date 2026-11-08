@@ -20,7 +20,7 @@ sampled points. UI adapters draw the resulting graph through Canvas2D and
 `plainroot-render`. The sound visualizer remains on its specialized
 performance-focused rendering path and is outside this graph project.
 
-The [Plainroot Graph roadmap](../plainroot-docs/plainroot-graph-roadmap.md)
+The [Plainroot Graph roadmap](https://github.com/LineageWorks/plainroot-docs/blob/main/plainroot-graph-roadmap.md)
 defines the intended calculator, UI, and Lua integrations.
 
 ## Build and test
