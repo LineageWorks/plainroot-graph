@@ -20,6 +20,11 @@ sampled points. UI adapters draw the resulting graph through Canvas2D and
 `plainroot-render`. The sound visualizer remains on its specialized
 performance-focused rendering path and is outside this graph project.
 
+Declarative `*.graph.lua` specifications are provided by the companion
+[`plainroot-graph-lua`](https://github.com/LineageWorks/plainroot-graph-lua)
+adapter. It uses `plainroot-config` to load and validate bounded configuration
+and maps it into the same graph model without adding Lua to this core library.
+
 The [Plainroot Graph roadmap](https://github.com/LineageWorks/plainroot-docs/blob/main/plainroot-graph-roadmap.md)
 defines the intended calculator, UI, and Lua integrations.
 
