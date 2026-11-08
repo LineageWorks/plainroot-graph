@@ -81,3 +81,13 @@ graph_layout_cpp_tests = executable(
   ),
 )
 test('graph C++ layout adapters and contract parity', graph_layout_cpp_tests)
+
+graph_resource_limits_tests = executable(
+  'plainroot-graph-resource-limits-tests',
+  'tests/resource_limits_test.cpp',
+  dependencies: declare_dependency(
+    link_with: graph_library,
+    include_directories: include_directories('include'),
+  ),
+)
+test('graph sample and geometry resource limits', graph_resource_limits_tests)

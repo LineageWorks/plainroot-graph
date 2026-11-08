@@ -10,9 +10,12 @@ Its versioned C API and thin C++ wrapper provide:
 - Polar pie/donut sectors and geometry hit testing.
 
 Inputs are borrowed for each call. The caller owns output geometry and chooses
-how to draw and label it. Geometry and samples are bounded by the constants in
-`graph.h`; the core does not allocate or retain application data while laying
-out a graph.
+how to draw and label it. A Cartesian snapshot is limited to 64 layers, 65,536
+samples per layer, 131,072 samples total, and 262,144 output geometry records.
+Ticks are limited to 256 values per axis, and polar layouts to 4,096 slices.
+The core does not allocate or retain application data while laying out a graph.
+Consumers that stream changing values should publish bounded immutable
+snapshots and replace them atomically in their host layer.
 
 It does not parse mathematical expressions, draw UI widgets, run Lua, or depend
 on a rendering backend. The calculator owns expression evaluation and supplies
