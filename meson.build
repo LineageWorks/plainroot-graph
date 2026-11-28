@@ -48,6 +48,7 @@ graph_c_tests = executable(
     link_with: graph_library,
     include_directories: include_directories('include'),
   ),
+  build_by_default: get_option('build_tests'),
 )
 test('graph versioned C scale and coordinate API', graph_c_tests)
 
@@ -58,6 +59,7 @@ graph_cpp_tests = executable(
     link_with: graph_library,
     include_directories: include_directories('include'),
   ),
+  build_by_default: get_option('build_tests'),
 )
 test('graph idiomatic C++ scale and coordinate API', graph_cpp_tests)
 
@@ -68,6 +70,7 @@ graph_layout_tests = executable(
     link_with: graph_library,
     include_directories: include_directories('include'),
   ),
+  build_by_default: get_option('build_tests'),
 )
 test('graph renderer-neutral layout, gaps, polar sectors, and hit testing',
      graph_layout_tests)
@@ -79,6 +82,7 @@ graph_layout_cpp_tests = executable(
     link_with: graph_library,
     include_directories: include_directories('include'),
   ),
+  build_by_default: get_option('build_tests'),
 )
 test('graph C++ layout adapters and contract parity', graph_layout_cpp_tests)
 
@@ -89,5 +93,6 @@ graph_resource_limits_tests = executable(
     link_with: graph_library,
     include_directories: include_directories('include'),
   ),
+  build_by_default: get_option('build_tests'),
 )
 test('graph sample and geometry resource limits', graph_resource_limits_tests)
