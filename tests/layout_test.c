@@ -154,6 +154,16 @@ int main(void) {
       PLAINROOT_GRAPH_RESULT_NOT_FOUND)
     return 16;
 
+  const plainroot_graph_polar_slice_v1 tiny_slice[] = {{501, 1}, {502, 1e-17}};
+  if (plainroot_graph_polar_layout_v1(5, tiny_slice, 2, 0, 0, 0, 10, 0,
+                                      NULL, 0, &required) != PLAINROOT_GRAPH_RESULT_BUFFER_TOO_SMALL ||
+      required != 1 ||
+      plainroot_graph_polar_layout_v1(5, tiny_slice, 2, 0, 0, 0, 10, 0,
+                                      sectors, 1, &required) != PLAINROOT_GRAPH_RESULT_OK ||
+      plainroot_graph_hit_test_v1(sectors, required, 0, 1, 0, &hit) != PLAINROOT_GRAPH_RESULT_OK ||
+      hit.datum_id != 501)
+    return 19;
+
   const plainroot_graph_polar_slice_v1 invalid_slices[] = {{1, -1.0}};
   sectors[0].layer_id = 777;
   if (plainroot_graph_polar_layout_v1(5, invalid_slices, 1, 50.0, 50.0, 0.0,

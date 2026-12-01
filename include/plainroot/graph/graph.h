@@ -229,7 +229,7 @@ plainroot_graph_cartesian_layout_v1(
     uint32_t *required_count);
 
 /* Lays out positive-valued slices into deterministic annular sectors. Zero
- * slices are omitted; negative or non-finite values are invalid. The output
+ * slices and slices narrower than the representable angular interval are omitted; negative or non-finite values are invalid. The output
  * represents a full circle beginning at start_angle. */
 PLAINROOT_GRAPH_API plainroot_graph_result_v1 plainroot_graph_polar_layout_v1(
     uint64_t layer_id, const plainroot_graph_polar_slice_v1 *slices,
