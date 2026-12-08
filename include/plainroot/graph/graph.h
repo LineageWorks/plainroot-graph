@@ -1,3 +1,13 @@
+/**
+ * @file
+ * @brief Axis transforms, ticks, cartesian and polar geometry, and graph hit testing.
+ *
+ * Supply axis transforms, layer data, and caller-owned output buffers.
+ * Geometry uses the viewport coordinates defined by the axes and can be used
+ * for hit testing. The caller decides styling and converts geometry into
+ * drawing commands.
+ */
+
 #ifndef PLAINROOT_GRAPH_GRAPH_H
 #define PLAINROOT_GRAPH_GRAPH_H
 
@@ -39,7 +49,7 @@ typedef enum plainroot_graph_scale_type_v1 {
   PLAINROOT_GRAPH_SCALE_LOG10 = 2,
 } plainroot_graph_scale_type_v1;
 
-/* Maps values from an increasing domain into a finite, non-degenerate range.
+/** Maps values from an increasing domain into a finite, non-degenerate range.
  * Reversed ranges are supported, which is useful for top-left-origin screen
  * coordinates where larger y values appear higher on screen. LOG10 requires
  * a strictly positive domain. Values outside the domain are extrapolated. */
@@ -57,7 +67,7 @@ typedef struct plainroot_graph_point_v1 {
   double y;
 } plainroot_graph_point_v1;
 
-/* Each axis maps a data domain into the caller's logical viewport range. */
+/** Each axis maps a data domain into the caller's logical viewport range. */
 typedef struct plainroot_graph_cartesian_v1 {
   uint32_t struct_size;
   plainroot_graph_scale_v1 x;
@@ -71,7 +81,7 @@ typedef enum plainroot_graph_layer_type_v1 {
   PLAINROOT_GRAPH_LAYER_BAR = 4,
 } plainroot_graph_layer_type_v1;
 
-/* A sample is borrowed only for the duration of layout_cartesian_v1(). A
+/** A sample is borrowed only for the duration of layout_cartesian_v1(). A
  * sample with valid == 0 is an explicit gap; its x/y fields are ignored and
  * break line and area continuity. Stable datum IDs are returned by hit tests.
  */
@@ -82,7 +92,7 @@ typedef struct plainroot_graph_sample_v1 {
   uint32_t valid;
 } plainroot_graph_sample_v1;
 
-/* A layer borrows its sample array for one layout call. AREA and BAR layers
+/** A layer borrows its sample array for one layout call. AREA and BAR layers
  * fill toward baseline; BAR width is in x-domain units. SCATTER point_radius is
  * in logical viewport units. Color and accessibility presentation remain the
  * host's responsibility. AREA and BAR baselines must be positive on a LOG10
@@ -109,7 +119,7 @@ typedef enum plainroot_graph_geometry_type_v1 {
   PLAINROOT_GRAPH_GEOMETRY_GRID_LINE = 8,
 } plainroot_graph_geometry_type_v1;
 
-/* Renderer-neutral output. `points` stores up to four x/y pairs. Rectangles
+/** Renderer-neutral output. `points` stores up to four x/y pairs. Rectangles
  * use points[0] as the minimum corner and points[1] as the maximum corner;
  * sectors use points[0] as center, radius as outer radius, and inner_radius
  * plus start/end angles in radians. Angles increase clockwise in screen space.
@@ -154,18 +164,18 @@ PLAINROOT_GRAPH_API plainroot_graph_result_v1 plainroot_graph_scale_map_v1(
 PLAINROOT_GRAPH_API plainroot_graph_result_v1 plainroot_graph_scale_invert_v1(
     const plainroot_graph_scale_v1 *scale, double mapped_value, double *value);
 
-/* Pan by a fraction of the current domain span. For linear scales this is a
+/** Pan by a fraction of the current domain span. For linear scales this is a
  * fraction of the numeric span; for log10 scales it is a fraction of the
  * logarithmic span. Positive values move the domain toward larger values. */
 PLAINROOT_GRAPH_API plainroot_graph_result_v1 plainroot_graph_scale_pan_v1(
     plainroot_graph_scale_v1 *scale, double span_fraction);
 
-/* Zoom about a data-space anchor. Factors greater than 1 zoom in; factors in
+/** Zoom about a data-space anchor. Factors greater than 1 zoom in; factors in
  * (0, 1) zoom out. The scale is unchanged when validation fails. */
 PLAINROOT_GRAPH_API plainroot_graph_result_v1 plainroot_graph_scale_zoom_v1(
     plainroot_graph_scale_v1 *scale, double anchor, double factor);
 
-/* Fits a scale's domain to finite values, optionally including zero for linear
+/** Fits a scale's domain to finite values, optionally including zero for linear
  * scales. Non-finite and nonpositive log values are skipped. Padding is a
  * fraction of the observed span (log span for LOG10), in [0, 1]; a constant
  * series receives a small non-degenerate domain. The scale changes only on
@@ -176,7 +186,7 @@ plainroot_graph_scale_fit_values_v1(plainroot_graph_scale_v1 *scale,
                                     double padding_fraction,
                                     uint32_t include_zero);
 
-/* Generates no more than max_ticks domain values. Linear axes use 1, 2, or 5
+/** Generates no more than max_ticks domain values. Linear axes use 1, 2, or 5
  * times a power-of-ten interval. Log10 axes use powers of ten; if none fall in
  * the domain, the domain endpoints are returned. When capacity is too small,
  * required_count is set and the output buffer remains untouched. A null buffer
@@ -200,14 +210,14 @@ plainroot_graph_cartesian_invert_v1(
     const plainroot_graph_point_v1 *viewport_point,
     plainroot_graph_point_v1 *data_point);
 
-/* Returns two axis lines. Each axis crosses zero when zero is in its domain;
+/** Returns two axis lines. Each axis crosses zero when zero is in its domain;
  * otherwise it is placed at that axis's minimum domain boundary. */
 PLAINROOT_GRAPH_API plainroot_graph_result_v1
 plainroot_graph_cartesian_axes_v1(const plainroot_graph_cartesian_v1 *transform,
                                   plainroot_graph_geometry_v1 *geometry,
                                   uint32_t capacity, uint32_t *required_count);
 
-/* Creates grid lines from host-supplied tick values. `include_x_grid` creates
+/** Creates grid lines from host-supplied tick values. `include_x_grid` creates
  * vertical lines for x ticks and `include_y_grid` creates horizontal lines
  * for y ticks. Out-of-domain ticks are ignored. */
 PLAINROOT_GRAPH_API plainroot_graph_result_v1 plainroot_graph_cartesian_grid_v1(
@@ -217,7 +227,7 @@ PLAINROOT_GRAPH_API plainroot_graph_result_v1 plainroot_graph_cartesian_grid_v1(
     plainroot_graph_geometry_v1 *geometry, uint32_t capacity,
     uint32_t *required_count);
 
-/* Computes line segments, area quads/triangles, scatter points, and bar
+/** Computes line segments, area quads/triangles, scatter points, and bar
  * rectangles. Samples with invalid values or outside a logarithmic scale act
  * as gaps. All input is borrowed; no input is retained. On insufficient output
  * capacity, required_count is set and the geometry buffer is untouched. */
@@ -228,7 +238,7 @@ plainroot_graph_cartesian_layout_v1(
     plainroot_graph_geometry_v1 *geometry, uint32_t capacity,
     uint32_t *required_count);
 
-/* Lays out positive-valued slices into deterministic annular sectors. Zero
+/** Lays out positive-valued slices into deterministic annular sectors. Zero
  * slices and slices narrower than the representable angular interval are omitted; negative or non-finite values are invalid. The output
  * represents a full circle beginning at start_angle. */
 PLAINROOT_GRAPH_API plainroot_graph_result_v1 plainroot_graph_polar_layout_v1(
@@ -238,7 +248,7 @@ PLAINROOT_GRAPH_API plainroot_graph_result_v1 plainroot_graph_polar_layout_v1(
     plainroot_graph_geometry_v1 *geometry, uint32_t capacity,
     uint32_t *required_count);
 
-/* Searches in reverse draw order so later overlapping geometry wins ties.
+/** Searches in reverse draw order so later overlapping geometry wins ties.
  * Lines and points use tolerance in viewport units; filled shapes hit within
  * their interior. Set hit->struct_size before the call. The result is untouched
  * when nothing is hit. */

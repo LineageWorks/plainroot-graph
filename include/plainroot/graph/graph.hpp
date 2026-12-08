@@ -1,3 +1,11 @@
+/**
+ * @file
+ * @brief C++ helpers for graph transforms, geometry, and hit testing.
+ *
+ * The C++ helpers build scale and layout values and return results through
+ * the same renderer-neutral geometry contracts as the C API.
+ */
+
 #pragma once
 
 #include <plainroot/graph/graph.h>
